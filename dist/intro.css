@@ -1,31 +1,34 @@
-/* Cinematic opening: one fixed colour, kinetic type, and a shared-element logo dock. */
+/* BUNFORGE: logo-only opening, fixed dark palette and shutter handoff. */
 html.intro-active{overflow:hidden}
-html.intro-active #brandIntro[hidden]{display:grid!important}
-.brand-intro{display:none;position:fixed;inset:0;z-index:9999;isolation:isolate;place-items:center;overflow:hidden;color:#ffeed9;touch-action:none}
-html.intro-active .brand-intro{display:grid}
-.intro-backdrop{position:absolute;inset:0;background:#21140f;z-index:-1;opacity:1}
-.intro-lockup{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:top left;will-change:transform;max-width:94vw;padding-bottom:0}
-.intro-word{display:flex;align-items:flex-start;justify-content:center;font-family:Arial,Helvetica,sans-serif;font-weight:1000;font-size:clamp(62px,16.6vw,226px);letter-spacing:-.105em;line-height:.83;white-space:nowrap;overflow:hidden;padding:.06em .10em .13em 0;font-stretch:condensed}
-.intro-word>span,.intro-word>sup{display:inline-block;opacity:0;transform:translateY(115%) rotateX(-70deg);animation:letterStack .72s cubic-bezier(.14,.83,.2,1) forwards;animation-delay:calc(100ms + var(--i)*62ms);transform-origin:bottom}
-.intro-word .intro-apostrophe,.intro-word>sup{color:#c85b28}
-.intro-word>sup{font-size:.23em;font-weight:900;margin-left:.23em;letter-spacing:0;line-height:1.3}
-.intro-rule{height:2px;width:calc(100% - 10px);background:#c85b28;transform-origin:left;transform:scaleX(0);animation:stackRule .62s cubic-bezier(.16,.9,.3,1) .62s forwards;opacity:.82}
-.intro-tagline{font:800 clamp(11px,2.25vw,29px)/1.2 Arial,Helvetica,sans-serif;letter-spacing:.26em;white-space:nowrap;margin-top:16px;opacity:0;animation:stackTagline .6s cubic-bezier(.18,.8,.2,1) .93s forwards}
-.intro-skip{position:absolute;right:clamp(20px,4vw,52px);bottom:max(22px,env(safe-area-inset-bottom));padding:10px 17px;border:1px solid #f3ddc655;border-radius:30px;background:transparent;color:#f7e7d3;font-size:13px;font-weight:750;opacity:0;animation:stackTagline .35s ease .35s forwards}
-.intro-skip:hover,.intro-skip:focus-visible{background:#fff2dd18;outline:2px solid #e7b786;outline-offset:3px}
-html.intro-active .nav>.logo{visibility:hidden}
-html.intro-active.intro-docking .intro-backdrop{opacity:0;transition:opacity .84s cubic-bezier(.35,.05,.25,1)}
-html.intro-active.intro-docking .intro-rule,html.intro-active.intro-docking .intro-skip{opacity:0;transition:opacity .26s;animation:none}
-html.intro-active.intro-docking .intro-tagline{margin-top:9px;transition:margin-top .45s ease;animation:none;opacity:1}
-html.intro-active.intro-docking .intro-word>span,html.intro-active.intro-docking .intro-word>sup{opacity:1;transform:none;animation:none}
-html.intro-active.intro-docking #heroFood{animation:introBurgerIn 1.05s cubic-bezier(.16,.82,.2,1) both!important}
-html.intro-active.intro-docking .hero-title,html.intro-active.intro-docking .title-outline{animation:introTitleIn .9s ease both}
-html.intro-active.intro-docking .hero-bottom,html.intro-active.intro-docking .filmstrip,html.intro-active.intro-docking .hero-top{animation:introControls .7s ease .18s both}
-@keyframes letterStack{0%{opacity:0;transform:translateY(115%) rotateX(-65deg)}100%{opacity:1;transform:translateY(0) rotateX(0)}}
-@keyframes stackRule{to{transform:scaleX(1)}}
-@keyframes stackTagline{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
-@keyframes introBurgerIn{from{opacity:0;transform:scale(.89) translateY(32px)}to{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes introTitleIn{from{opacity:0}to{opacity:.92}}
-@keyframes introControls{from{opacity:0;translate:0 13px}to{opacity:1;translate:0 0}}
-@media(max-width:600px){.intro-word{font-size:17.3vw}.intro-tagline{font-size:3vw;margin-top:11px;letter-spacing:.21em}.intro-rule{height:1px}.intro-skip{bottom:max(24px,env(safe-area-inset-bottom));right:18px}}
-@media(prefers-reduced-motion:reduce){html.intro-active{overflow:auto}html.intro-active #brandIntro{display:none!important}html.intro-active .nav>.logo{visibility:visible}}
+.brand-intro{display:none;position:fixed;inset:0;z-index:9999;isolation:isolate;overflow:hidden;color:#fff0dc;touch-action:none;background:transparent}
+html.intro-active .brand-intro{display:grid!important;place-items:center}
+.intro-shutter{position:absolute;left:0;right:0;height:50.1%;background:#18120e;z-index:-1}
+.intro-shutter-top{top:0}.intro-shutter-bottom{bottom:0}
+.forge-opening{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.intro-lockup{width:min(92%,1200px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(12px,2vw,28px)}
+.forge-mark{display:flex;flex-direction:column;align-items:center;gap:clamp(5px,.8vw,10px);width:clamp(44px,8vw,94px);height:auto}
+.forge-mark i{display:block;background:#db8146;width:86%;height:clamp(5px,.75vw,10px);border-radius:2px;transform:skew(-22deg);animation:forgeMark .75s cubic-bezier(.18,.85,.2,1) both}
+.forge-mark i:first-child{width:52%;animation-delay:.05s}.forge-mark i:nth-child(2){animation-delay:.14s}.forge-mark i:last-child{width:68%;animation-delay:.23s}
+.forge-name{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 .07em .12em 0;font-size:clamp(38px,13vw,184px);font-weight:1000;letter-spacing:-.085em;line-height:.83}
+.forge-name-first,.forge-name-second{display:inline-block;animation:forgeType .88s cubic-bezier(.16,.85,.2,1) both}
+.forge-name-first{animation-delay:.45s}.forge-name-second{color:#e18748;animation-delay:.59s}
+.intro-tagline{font-size:clamp(10px,1.5vw,20px);font-weight:800;letter-spacing:.26em;animation:forgeTag .7s ease 1.15s both}
+.forge-progress{position:absolute;left:50%;width:min(30%,210px);height:2px;bottom:8%;transform:translateX(-50%);background:#4b3726}.forge-progress i{display:block;height:100%;background:#d8884f;transform-origin:left;animation:forgeProgress 2.85s linear both}
+.intro-skip{position:absolute;right:5%;top:6%;z-index:6;padding:10px 16px;border:1px solid #d1bba366;border-radius:30px;background:#18120e;color:#fff0dc;font-size:13px;font-weight:750}
+.intro-skip:focus-visible{outline:2px solid #e7b786;outline-offset:3px}
+html.intro-docking .forge-opening,html.intro-docking .intro-skip{opacity:0;transition:opacity .33s ease;pointer-events:none}
+html.intro-docking .intro-shutter-top{transform:translateY(-100%);transition:transform .85s cubic-bezier(.65,0,.18,1)}
+html.intro-docking .intro-shutter-bottom{transform:translateY(100%);transition:transform .85s cubic-bezier(.65,0,.18,1)}
+html.intro-docking #heroFood{animation:forgeLandingFood .95s cubic-bezier(.2,.8,.2,1) both!important}
+html.intro-docking .hero-title,html.intro-docking .title-outline{animation:forgeLandingTitle .95s ease both}
+html.intro-docking .hero-bottom,html.intro-docking .filmstrip,html.intro-docking .hero-top{animation:forgeLandingUI .75s ease .2s both}
+@keyframes forgeMark{from{opacity:0;transform:translateX(-27px) scaleX(.15) skew(-22deg)}to{opacity:1;transform:translateX(0) scaleX(1) skew(-22deg)}}
+@keyframes forgeType{from{opacity:0;transform:translateY(108%) rotateX(-60deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes forgeTag{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes forgeProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes forgeLandingFood{from{opacity:0;transform:scale(.87) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes forgeLandingTitle{from{opacity:0}to{opacity:.9}}
+@keyframes forgeLandingUI{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.nav .logo{font-size:clamp(24px,3vw,43px);letter-spacing:-.082em}.nav .logo span{color:#da8149}
+@media(max-width:700px){.forge-name{font-size:14vw}.intro-tagline{letter-spacing:.19em}.intro-skip{top:5%;right:5%}.forge-progress{bottom:6%}.nav .logo{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html.intro-active{overflow:auto}html.intro-active .brand-intro{display:none!important}}

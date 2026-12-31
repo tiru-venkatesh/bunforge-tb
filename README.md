@@ -1,4 +1,4 @@
-# STACK'D 2.0
+# BUNFORGE 2.0
 Original cinematic food-ordering prototype by @lockintiru. Buildless HTML, CSS and JS, no installation required. Serve dist/ or open dist/index.html. New original generated product and ingredient cutouts; CSS perspective, animated scene environments, canvas particles, layer assembly, custom foldable box and kitchen status. Procedural 3D studio uses dependency-free WebGL and a Canvas2D CPU mesh projection fallback with interactive orbit, zoom and layer separation. 30-second 9:16 reel with optional generated sound effects and clean view. Cart and demo orders persist in localStorage. No real orders, payment, authentication or server database. Asset photography and illustrative procedural geometry do not simulate exact food physics. Performance varies by device.
 
 ## Director's Cut
